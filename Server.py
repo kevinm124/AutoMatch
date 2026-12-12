@@ -373,7 +373,7 @@ def parse_listing(el, car_type):
     maint = MAINTENANCE.get(fuel, MAINTENANCE["petrol"]).copy()
     maint["total"] = maint["insurance"] + maint["registration"] + maint["service"]
     tags  = build_tags(make, fuel, owners, si, length, trunk, transmission)
-    icons = {"city": "🚗", "sedan": "🚘", "wagon": "🚐", "suv": "🛻"}
+    icons = {"city": "🚗", "sedan": "🚘", "wagon": "🚐", "suv": "🚙"}
     img   = "🏎️" if make in ("BMW","Mercedes","Audi","Porsche") else icons.get(car_type, "🚗")
     car_id = re.sub(r"[^a-z0-9\-]", "",
                     re.sub(r"\s+", "-", f"{make}-{model}-{year}-{price}").lower())

@@ -9,7 +9,7 @@
 <title>AutoMatch SI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet"/>
 <style>
 :root {
   --bg:     #03090f;
@@ -29,7 +29,7 @@
 html{scroll-behavior:smooth}
 body{
   background:var(--bg);
-  font-family:'Manrope',sans-serif;
+  font-family:'Manrope','Noto Color Emoji',sans-serif;
   color:var(--text);
   min-height:100vh;
   overflow-x:hidden;
@@ -53,7 +53,7 @@ nav{
   max-width:100%;
 }
 .nav-logo{
-  font-family:'Bebas Neue',sans-serif;
+  font-family:'Bebas Neue','Noto Color Emoji',sans-serif;
   font-size:22px;letter-spacing:3px;cursor:pointer;
 }
 .nav-logo span{color:var(--accent)}
@@ -61,7 +61,7 @@ nav{
 .nav-tab{
   padding:6px 14px;border-radius:8px;border:none;
   background:none;color:var(--muted);cursor:pointer;
-  font-family:'Manrope',sans-serif;font-size:12px;font-weight:600;
+  font-family:'Manrope','Noto Color Emoji',sans-serif;font-size:12px;font-weight:600;
   letter-spacing:.5px;transition:all .2s;position:relative;
 }
 .nav-tab.active{background:var(--bg3);color:var(--text);border:1px solid var(--border)}
@@ -87,7 +87,7 @@ nav{
 .pb-item{flex:1}
 .pb-line{height:3px;border-radius:2px;background:var(--border);transition:background .4s}
 .pb-line.on{background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.pb-txt{font-size:8px;color:var(--dim);margin-top:4px;letter-spacing:1px;font-family:'DM Mono',monospace}
+.pb-txt{font-size:8px;color:var(--dim);margin-top:4px;letter-spacing:1px;font-family:'DM Mono','Noto Color Emoji',monospace}
 .pb-txt.on{color:var(--accent)}
 
 /* ── TRANSITIONS ── */
@@ -100,12 +100,12 @@ nav{
 
 /* ── VIBE ── */
 .vibe-h{
-  font-family:'Bebas Neue',sans-serif;
+  font-family:'Bebas Neue','Noto Color Emoji',sans-serif;
   font-size:clamp(38px,11vw,64px);letter-spacing:2px;
   text-align:center;line-height:.95;
 }
 .vibe-h em{font-style:normal;color:var(--accent)}
-.vibe-sub{text-align:center;color:var(--muted);font-size:11px;letter-spacing:2px;margin:14px 0 28px;font-family:'DM Mono',monospace}
+.vibe-sub{text-align:center;color:var(--muted);font-size:11px;letter-spacing:2px;margin:14px 0 28px;font-family:'DM Mono','Noto Color Emoji',monospace}
 .vibe-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
 .vibe-card{
   font:inherit;color:inherit;width:100%;
@@ -125,21 +125,21 @@ nav{
 }
 .vibe-card:active{transform:scale(.97)}
 .vibe-icon{font-size:46px;line-height:1}
-.vibe-name{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:1px;color:var(--text)}
+.vibe-name{font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:17px;letter-spacing:1px;color:var(--text)}
 .vibe-desc{font-size:10px;color:var(--muted);text-align:center;line-height:1.4}
 
 /* ── QUESTION ── */
-.q-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:3px;margin-bottom:20px}
+.q-num{font-family:'DM Mono','Noto Color Emoji',monospace;font-size:10px;color:var(--muted);letter-spacing:3px;margin-bottom:20px}
 .q-icon{font-size:68px;text-align:center}
 .q-text{
-  font-family:'Bebas Neue',sans-serif;
+  font-family:'Bebas Neue','Noto Color Emoji',sans-serif;
   font-size:clamp(26px,6vw,42px);letter-spacing:2px;
   color:var(--text);text-align:center;margin:20px 0 32px;line-height:1.1;
 }
 .q-btns{display:flex;gap:12px;width:100%;max-width:400px}
 .btn-y,.btn-n{
   flex:1;padding:18px 10px;border-radius:16px;border:none;
-  font-family:'DM Mono',monospace;font-size:13px;font-weight:500;
+  font-family:'DM Mono','Noto Color Emoji',monospace;font-size:13px;font-weight:500;
   cursor:pointer;transition:transform .15s,box-shadow .15s;
   letter-spacing:.5px;
 }
@@ -155,13 +155,13 @@ nav{
 .btn-y:active,.btn-n:active{transform:scale(.97)}
 
 /* ── BUDGET ── */
-.budget-h{font-family:'Bebas Neue',sans-serif;font-size:46px;letter-spacing:2px;text-align:center;line-height:1}
+.budget-h{font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:46px;letter-spacing:2px;text-align:center;line-height:1}
 .budget-h em{font-style:normal;color:var(--accent)}
-.budget-sub{color:var(--muted);font-size:11px;letter-spacing:2px;margin:10px 0 26px;text-align:center;font-family:'DM Mono',monospace}
+.budget-sub{color:var(--muted);font-size:11px;letter-spacing:2px;margin:10px 0 26px;text-align:center;font-family:'DM Mono','Noto Color Emoji',monospace}
 .s-card{background:var(--bg2);border-radius:20px;padding:22px;border:1px solid var(--border);width:100%;margin-bottom:14px}
 .s-row{display:flex;justify-content:space-between;margin-bottom:14px;align-items:baseline}
-.s-lbl{font-size:11px;color:var(--muted);letter-spacing:1px;font-family:'DM Mono',monospace}
-.s-val{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--accent)}
+.s-lbl{font-size:11px;color:var(--muted);letter-spacing:1px;font-family:'DM Mono','Noto Color Emoji',monospace}
+.s-val{font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:24px;color:var(--accent)}
 input[type=range]{
   -webkit-appearance:none;appearance:none;
   width:100%;height:5px;border-radius:4px;outline:none;cursor:pointer;
@@ -183,13 +183,13 @@ input[type=range]::-moz-range-thumb{
 @media (prefers-reduced-motion: reduce){
   *{transition:none!important;animation:none!important}
 }
-.s-mm{display:flex;justify-content:space-between;margin-top:6px;font-size:9px;color:var(--dim);font-family:'DM Mono',monospace}
+.s-mm{display:flex;justify-content:space-between;margin-top:6px;font-size:9px;color:var(--dim);font-family:'DM Mono','Noto Color Emoji',monospace}
 .toggle-row{
   background:var(--bg2);border-radius:20px;padding:18px 22px;
   border:1px solid var(--border);width:100%;margin-bottom:14px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
-.toggle-info .t-title{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:1px}
+.toggle-info .t-title{font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:17px;letter-spacing:1px}
 .toggle-info .t-sub{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5}
 .toggle{position:relative;width:44px;height:24px;flex-shrink:0}
 .toggle input{opacity:0;width:0;height:0}
@@ -207,7 +207,7 @@ input[type=range]::-moz-range-thumb{
 .tr-btn{
   flex:1;padding:10px 8px;border-radius:10px;border:1.5px solid var(--border);
   background:var(--bg3);color:var(--muted);cursor:pointer;
-  font-family:'DM Mono',monospace;font-size:11px;font-weight:500;
+  font-family:'DM Mono','Noto Color Emoji',monospace;font-size:11px;font-weight:500;
   transition:all .2s;text-align:center;
 }
 .tr-btn:hover{border-color:var(--accent);color:var(--text)}
@@ -216,7 +216,7 @@ input[type=range]::-moz-range-thumb{
   width:100%;padding:20px;
   background:linear-gradient(135deg,var(--accent),var(--accent2));
   border:none;border-radius:16px;
-  font-family:'Bebas Neue',sans-serif;font-size:22px;color:white;
+  font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:22px;color:white;
   letter-spacing:3px;cursor:pointer;
   box-shadow:0 8px 32px rgba(0,194,255,.3);transition:transform .15s,box-shadow .15s;
 }
@@ -224,9 +224,9 @@ input[type=range]::-moz-range-thumb{
 .btn-go:active{transform:scale(.98)}
 
 /* ── RESULTS HEADER ── */
-.results-h{font-family:'Bebas Neue',sans-serif;font-size:46px;letter-spacing:2px;text-align:center;line-height:1}
+.results-h{font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:46px;letter-spacing:2px;text-align:center;line-height:1}
 .results-h em{font-style:normal;color:var(--accent)}
-.results-sub{color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:6px;text-align:center;font-family:'DM Mono',monospace}
+.results-sub{color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:6px;text-align:center;font-family:'DM Mono','Noto Color Emoji',monospace}
 
 /* ── CARD STACK ── */
 #cardStack{
@@ -244,7 +244,7 @@ input[type=range]::-moz-range-thumb{
 .car-card:active{cursor:grabbing}
 .badge-like,.badge-nope{
   position:absolute;top:22px;padding:5px 14px;
-  border-radius:8px;font-family:'Bebas Neue',sans-serif;
+  border-radius:8px;font-family:'Bebas Neue','Noto Color Emoji',sans-serif;
   font-size:26px;letter-spacing:3px;z-index:20;
   opacity:0;pointer-events:none;transition:opacity .1s;
 }
@@ -263,15 +263,15 @@ input[type=range]::-moz-range-thumb{
   position:absolute;top:12px;left:12px;
   background:rgba(0,230,118,.15);border:1px solid rgba(0,230,118,.4);
   color:var(--green);padding:4px 10px;border-radius:20px;
-  font-size:10px;font-family:'DM Mono',monospace;font-weight:500;
+  font-size:10px;font-family:'DM Mono','Noto Color Emoji',monospace;font-weight:500;
   backdrop-filter:blur(8px);z-index:2;
 }
 .cc-body{padding:18px 22px 0}
-.cc-rank{font-size:10px;color:var(--muted);letter-spacing:3px;font-family:'DM Mono',monospace}
-.cc-make{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:1px;line-height:1}
-.cc-model{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--accent);letter-spacing:1px}
+.cc-rank{font-size:10px;color:var(--muted);letter-spacing:3px;font-family:'DM Mono','Noto Color Emoji',monospace}
+.cc-make{font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:34px;letter-spacing:1px;line-height:1}
+.cc-model{font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:20px;color:var(--accent);letter-spacing:1px}
 .cc-price{
-  font-family:'DM Mono',monospace;font-size:26px;font-weight:700;
+  font-family:'DM Mono','Noto Color Emoji',monospace;font-size:26px;font-weight:700;
   margin-top:12px;
 }
 .cc-price small{font-size:12px;color:var(--muted);font-weight:400}
@@ -280,30 +280,30 @@ input[type=range]::-moz-range-thumb{
   padding:14px 22px;
 }
 .spec{background:rgba(255,255,255,.03);border-radius:10px;padding:10px 12px;border:1px solid var(--border)}
-.spec-lbl{font-size:9px;color:var(--muted);letter-spacing:1px;font-family:'DM Mono',monospace;text-transform:uppercase}
-.spec-val{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.5px;margin-top:2px}
+.spec-lbl{font-size:9px;color:var(--muted);letter-spacing:1px;font-family:'DM Mono','Noto Color Emoji',monospace;text-transform:uppercase}
+.spec-val{font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:13px;letter-spacing:.5px;margin-top:2px}
 .cc-maint{
   margin:0 22px 14px;padding:12px 14px;
   background:rgba(0,194,255,.06);border:1px solid rgba(0,194,255,.15);
   border-radius:12px;
 }
-.maint-title{font-size:9px;color:var(--accent);letter-spacing:2px;font-family:'DM Mono',monospace;margin-bottom:8px}
+.maint-title{font-size:9px;color:var(--accent);letter-spacing:2px;font-family:'DM Mono','Noto Color Emoji',monospace;margin-bottom:8px}
 .maint-row{display:flex;justify-content:space-between;gap:8px}
 .maint-item{text-align:center;flex:1}
-.maint-item .mi-val{font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--text)}
-.maint-item .mi-lbl{font-size:8px;color:var(--muted);font-family:'DM Mono',monospace}
+.maint-item .mi-val{font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:16px;color:var(--text)}
+.maint-item .mi-lbl{font-size:8px;color:var(--muted);font-family:'DM Mono','Noto Color Emoji',monospace}
 .cc-tags{padding:0 22px 14px;display:flex;gap:5px;flex-wrap:wrap}
 .tag{
   background:rgba(0,194,255,.1);border:1px solid rgba(0,194,255,.2);
   color:#7dd3fc;border-radius:20px;padding:3px 9px;
-  font-size:9px;font-family:'DM Mono',monospace;letter-spacing:.5px;
+  font-size:9px;font-family:'DM Mono','Noto Color Emoji',monospace;letter-spacing:.5px;
 }
 .tag.green{background:rgba(0,230,118,.1);border-color:rgba(0,230,118,.2);color:#69f0ae}
 .cc-actions{padding:0 22px 20px;display:flex;gap:8px}
 .cc-link{
   flex:1;display:block;text-align:center;padding:13px;
   background:linear-gradient(135deg,var(--accent),var(--accent2));
-  border-radius:12px;font-family:'Bebas Neue',sans-serif;
+  border-radius:12px;font-family:'Bebas Neue','Noto Color Emoji',sans-serif;
   font-size:16px;color:white;text-decoration:none;letter-spacing:2px;
   transition:opacity .2s;
 }
@@ -316,11 +316,11 @@ input[type=range]::-moz-range-thumb{
 .cc-like-btn:hover{background:rgba(0,230,118,.1);border-color:var(--green)}
 
 /* hint + restart */
-.hint{font-size:10px;color:var(--dim);letter-spacing:1px;text-align:center;margin-top:10px;font-family:'DM Mono',monospace}
+.hint{font-size:10px;color:var(--dim);letter-spacing:1px;text-align:center;margin-top:10px;font-family:'DM Mono','Noto Color Emoji',monospace}
 .btn-restart{
   margin:20px 0;background:none;border:1px solid var(--border);
   border-radius:12px;color:var(--muted);padding:11px 28px;cursor:pointer;
-  font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:2px;
+  font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:15px;letter-spacing:2px;
   transition:border-color .2s,color .2s;
 }
 .btn-restart:hover{border-color:var(--accent);color:var(--accent)}
@@ -332,27 +332,27 @@ input[type=range]::-moz-range-thumb{
   padding:12px 16px;display:flex;align-items:center;gap:10px;
 }
 .share-url{
-  flex:1;font-family:'DM Mono',monospace;font-size:9px;
+  flex:1;font-family:'DM Mono','Noto Color Emoji',monospace;font-size:9px;
   color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .btn-copy{
   background:none;border:1px solid var(--border);border-radius:8px;
   color:var(--muted);padding:5px 10px;cursor:pointer;
-  font-size:11px;font-family:'DM Mono',monospace;transition:all .2s;flex-shrink:0;
+  font-size:11px;font-family:'DM Mono','Noto Color Emoji',monospace;transition:all .2s;flex-shrink:0;
 }
 .btn-copy:hover{border-color:var(--accent);color:var(--accent)}
 .btn-copy.copied{border-color:var(--green);color:var(--green)}
 
 /* ── LIBRARY PAGE ── */
 #libPage{padding:24px 20px}
-#libPage .lib-title{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:2px}
+#libPage .lib-title{font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:42px;letter-spacing:2px}
 #libPage .lib-title em{font-style:normal;color:var(--accent)}
-#libPage .lib-sub{font-size:11px;color:var(--muted);letter-spacing:1px;margin:8px 0 24px;font-family:'DM Mono',monospace}
+#libPage .lib-sub{font-size:11px;color:var(--muted);letter-spacing:1px;margin:8px 0 24px;font-family:'DM Mono','Noto Color Emoji',monospace}
 .lib-empty{
   text-align:center;padding:80px 20px;
 }
 .lib-empty .le-icon{font-size:64px}
-.lib-empty .le-title{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--muted);margin-top:16px}
+.lib-empty .le-title{font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:28px;color:var(--muted);margin-top:16px}
 .lib-empty .le-sub{font-size:12px;color:var(--dim);margin-top:8px;line-height:1.6}
 .lib-grid{display:flex;flex-direction:column;gap:12px}
 .lib-card{
@@ -369,27 +369,27 @@ input[type=range]::-moz-range-thumb{
 .lib-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .lib-img-fb{font-size:40px;z-index:1}
 .lib-info{flex:1;padding:14px 16px}
-.lib-make{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;line-height:1}
-.lib-model{font-family:'Bebas Neue',sans-serif;font-size:15px;color:var(--accent);letter-spacing:1px}
-.lib-price{font-family:'DM Mono',monospace;font-size:18px;font-weight:700;margin-top:8px}
+.lib-make{font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:22px;letter-spacing:1px;line-height:1}
+.lib-model{font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:15px;color:var(--accent);letter-spacing:1px}
+.lib-price{font-family:'DM Mono','Noto Color Emoji',monospace;font-size:18px;font-weight:700;margin-top:8px}
 .lib-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
-.lib-meta{font-size:10px;color:var(--muted);margin-top:6px;font-family:'DM Mono',monospace}
+.lib-meta{font-size:10px;color:var(--muted);margin-top:6px;font-family:'DM Mono','Noto Color Emoji',monospace}
 .lib-actions{padding:14px 14px 14px 0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:8px}
 .lib-link{
   display:block;padding:8px 14px;
   background:linear-gradient(135deg,var(--accent),var(--accent2));
-  border-radius:10px;font-family:'Bebas Neue',sans-serif;
+  border-radius:10px;font-family:'Bebas Neue','Noto Color Emoji',sans-serif;
   font-size:13px;color:white;text-decoration:none;letter-spacing:1.5px;
   white-space:nowrap;
 }
 .lib-remove{
   background:none;border:1px solid var(--border);border-radius:8px;
   color:var(--muted);padding:6px 10px;cursor:pointer;font-size:11px;
-  font-family:'DM Mono',monospace;transition:all .2s;
+  font-family:'DM Mono','Noto Color Emoji',monospace;transition:all .2s;
 }
 .lib-remove:hover{border-color:var(--red);color:var(--red)}
 .lib-si{
-  font-size:9px;color:var(--green);font-family:'DM Mono',monospace;
+  font-size:9px;color:var(--green);font-family:'DM Mono','Noto Color Emoji',monospace;
   background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.2);
   padding:3px 8px;border-radius:6px;
 }
@@ -397,10 +397,10 @@ input[type=range]::-moz-range-thumb{
   margin-top:20px;background:var(--bg2);border:1px solid var(--border);
   border-radius:18px;padding:20px;
 }
-.maint-summary h3{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;margin-bottom:16px;color:var(--accent)}
+.maint-summary h3{font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:22px;letter-spacing:1px;margin-bottom:16px;color:var(--accent)}
 .maint-total-row{display:flex;justify-content:space-between;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)}
 .maint-total-label{font-size:12px;color:var(--muted)}
-.maint-total-val{font-family:'DM Mono',monospace;font-size:15px;font-weight:700}
+.maint-total-val{font-family:'DM Mono','Noto Color Emoji',monospace;font-size:15px;font-weight:700}
 
 /* ── SCRAPE STATUS BAR (non-blocking, sits under nav) ── */
 #scrapeBar{
@@ -421,11 +421,11 @@ input[type=range]::-moz-range-thumb{
 .sb-dot.done{background:var(--green);animation:none}
 .sb-dot.err{background:var(--red);animation:none}
 .sb-label{
-  font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);
+  font-family:'DM Mono','Noto Color Emoji',monospace;font-size:10px;color:var(--muted);
   flex:1;letter-spacing:.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 .sb-pct{
-  font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--accent);
+  font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:14px;color:var(--accent);
   flex-shrink:0;min-width:36px;text-align:right;
 }
 .sb-toggle{
@@ -442,7 +442,7 @@ input[type=range]::-moz-range-thumb{
 .sb-log{
   display:none;max-height:140px;overflow-y:auto;
   padding:8px 20px 10px;
-  font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);
+  font-family:'DM Mono','Noto Color Emoji',monospace;font-size:10px;color:var(--muted);
   line-height:1.8;border-top:1px solid var(--border);
 }
 .sb-log.open{display:block}
@@ -462,14 +462,14 @@ input[type=range]::-moz-range-thumb{
   animation:spin .8s linear infinite;
 }
 @keyframes spin{to{transform:rotate(360deg)}}
-.loading p{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:1px}
+.loading p{font-family:'DM Mono','Noto Color Emoji',monospace;font-size:11px;color:var(--muted);letter-spacing:1px}
 </style>
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo" onclick="showPage('quiz')">AUTO<span>MATCH</span> <span style="font-size:11px;color:var(--muted);letter-spacing:1px;font-family:'DM Mono',monospace">SI</span></div>
+  <div class="nav-logo" onclick="showPage('quiz')">AUTO<span>MATCH</span> <span style="font-size:11px;color:var(--muted);letter-spacing:1px;font-family:'DM Mono','Noto Color Emoji',monospace">SI</span></div>
   <div class="nav-tabs">
     <button class="nav-tab active" id="tab-quiz" onclick="showPage('quiz')">🔍 ISKANJE</button>
     <button class="nav-tab" id="tab-lib" onclick="showPage('lib')">
@@ -574,11 +574,11 @@ const FALLBACK_CARS = [
   {id:"vw-golfvariant-2019",make:"VW",model:"Golf Variant",year:2019,price:19500,km:50000,length:4.56,trunk:605,fuel:"diesel",owners:1,type:"wagon",img:"🚗",siOrigin:false,tags:["compact","efficient"],link:"https://www.avto.net/Ads/results.asp?znamka=Volkswagen&model=Golf&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2019&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=0&mocMax=999999&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=0&motorvalji=0&lokacija=0&sirina=0&dolzina=&dolzinaMIN=0&dolzinaMAX=100&nosilnostMIN=0&nosilnostMAX=999999&sedezevMIN=0&sedezevMAX=9&lezisc=&presek=0&premer=0&col=0&vijakov=0&EToznaka=0&vozilo=&airbag=&barva=&barvaint=&doseg=0&BkType=0&BkOkvir=0&BkOkvirType=0&Bk4=0&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1110100120&EQ8=1010000000&EQ9=1000000020&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=&prikazkategorije=&kategorija=",image:null,maintenance:{insurance:520,registration:120,service:310,total:950}},
   {id:"kia-proceed-2021",make:"Kia",model:"Proceed",year:2021,price:23000,km:20000,length:4.60,trunk:594,fuel:"petrol",owners:1,type:"wagon",img:"🚗",siOrigin:true,tags:["stylish","practical"],link:"https://www.avto.net/Ads/results.asp?znamka=Kia&model=Proceed&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2021&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=0&mocMax=999999&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=0&motorvalji=0&lokacija=0&sirina=0&dolzina=&dolzinaMIN=0&dolzinaMAX=100&nosilnostMIN=0&nosilnostMAX=999999&sedezevMIN=0&sedezevMAX=9&lezisc=&presek=0&premer=0&col=0&vijakov=0&EToznaka=0&vozilo=&airbag=&barva=&barvaint=&doseg=0&BkType=0&BkOkvir=0&BkOkvirType=0&Bk4=0&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1110100120&EQ8=1010000000&EQ9=1000000020&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=&prikazkategorije=&kategorija=",image:null,maintenance:{insurance:540,registration:130,service:290,total:960}},
 
-  // --- 🛻 SUVs (Terenska vozila) ---
-  {id:"toyota-rav4-2021",make:"Toyota",model:"RAV4",year:2021,price:34500,km:42000,length:4.60,trunk:580,fuel:"hybrid",owners:1,type:"suv",img:"🛻",siOrigin:false,tags:["reliable","efficient-suv"],link:"https://www.avto.net/Ads/results.asp?znamka=Toyota&model=RAV4&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2021&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=&prikazkategorije=&kategorija=&ONLvid=&ONLnak=&zaloga=&arhiv=&presort=&tipsort=&stran=",image:null,maintenance:{insurance:580,registration:110,service:280,total:970}},
-  {id:"skoda-kodiaq-2020",make:"Škoda",model:"Kodiaq",year:2020,price:28200,km:72000,length:4.70,trunk:720,fuel:"diesel",owners:2,type:"suv",img:"🛻",siOrigin:true,tags:["huge-trunk","7-seater-option"],link:"https://www.avto.net/Ads/results.asp?znamka=%8Akoda&model=Kodiaq&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2020&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=&prikazkategorije=&kategorija=&ONLvid=&ONLnak=&zaloga=&arhiv=&presort=&tipsort=&stran=",image:null,maintenance:{insurance:540,registration:154,service:380,total:1074}},
-  {id:"dacia-duster-2022",make:"Dacia",model:"Duster",year:2022,price:18900,km:32000,length:4.34,trunk:445,fuel:"petrol",owners:1,type:"suv",img:"🛻",siOrigin:true,tags:["rugged","value-suv"],link:"https://www.avto.net/Ads/results.asp?znamka=Dacia&model=Duster&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2022&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=&prikazkategorije=&kategorija=&ONLvid=&ONLnak=&zaloga=&arhiv=&presort=&tipsort=&stran=",image:null,maintenance:{insurance:430,registration:118,service:260,total:808}},
-  {id:"hyundai-tucson-2022",make:"Hyundai",model:"Tucson",year:2022,price:31500,km:28000,length:4.50,trunk:539,fuel:"hybrid",owners:1,type:"suv",img:"🛻",siOrigin:true,tags:["future-design","warranty"],link:"https://www.avto.net/Ads/results.asp?znamka=Hyundai&model=Tucson&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2022&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=&prikazkategorije=&kategorija=&ONLvid=&ONLnak=&zaloga=&arhiv=&presort=&tipsort=&stran=",image:null,maintenance:{insurance:590,registration:110,service:290,total:990}},
+  // --- 🚙 SUVs (Terenska vozila) ---
+  {id:"toyota-rav4-2021",make:"Toyota",model:"RAV4",year:2021,price:34500,km:42000,length:4.60,trunk:580,fuel:"hybrid",owners:1,type:"suv",img:"🚙",siOrigin:false,tags:["reliable","efficient-suv"],link:"https://www.avto.net/Ads/results.asp?znamka=Toyota&model=RAV4&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2021&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=&prikazkategorije=&kategorija=&ONLvid=&ONLnak=&zaloga=&arhiv=&presort=&tipsort=&stran=",image:null,maintenance:{insurance:580,registration:110,service:280,total:970}},
+  {id:"skoda-kodiaq-2020",make:"Škoda",model:"Kodiaq",year:2020,price:28200,km:72000,length:4.70,trunk:720,fuel:"diesel",owners:2,type:"suv",img:"🚙",siOrigin:true,tags:["huge-trunk","7-seater-option"],link:"https://www.avto.net/Ads/results.asp?znamka=%8Akoda&model=Kodiaq&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2020&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=&prikazkategorije=&kategorija=&ONLvid=&ONLnak=&zaloga=&arhiv=&presort=&tipsort=&stran=",image:null,maintenance:{insurance:540,registration:154,service:380,total:1074}},
+  {id:"dacia-duster-2022",make:"Dacia",model:"Duster",year:2022,price:18900,km:32000,length:4.34,trunk:445,fuel:"petrol",owners:1,type:"suv",img:"🚙",siOrigin:true,tags:["rugged","value-suv"],link:"https://www.avto.net/Ads/results.asp?znamka=Dacia&model=Duster&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2022&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=&prikazkategorije=&kategorija=&ONLvid=&ONLnak=&zaloga=&arhiv=&presort=&tipsort=&stran=",image:null,maintenance:{insurance:430,registration:118,service:260,total:808}},
+  {id:"hyundai-tucson-2022",make:"Hyundai",model:"Tucson",year:2022,price:31500,km:28000,length:4.50,trunk:539,fuel:"hybrid",owners:1,type:"suv",img:"🚙",siOrigin:true,tags:["future-design","warranty"],link:"https://www.avto.net/Ads/results.asp?znamka=Hyundai&model=Tucson&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2022&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=&prikazkategorije=&kategorija=&ONLvid=&ONLnak=&zaloga=&arhiv=&presort=&tipsort=&stran=",image:null,maintenance:{insurance:590,registration:110,service:290,total:990}},
   {id:"volvo-xc40-2021",make:"Volvo",model:"XC40",year:2021,price:32900,km:38000,length:4.42,trunk:460,fuel:"petrol",owners:1,type:"suv",img:"🇸🇪",siOrigin:true,tags:["safety","premium-small-suv"],link:"https://www.avto.net/Ads/results.asp?znamka=Volvo&model=XC40&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2021&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=&prikazkategorije=&kategorija=&ONLvid=&ONLnak=&zaloga=&arhiv=&presort=&tipsort=&stran=",image:null,maintenance:{insurance:640,registration:118,service:450,total:1208}},
   {id:"kia-sportage-2022",make:"Kia",model:"Sportage",year:2022,price:29800,km:22000,length:4.51,trunk:591,fuel:"petrol",owners:1,type:"suv",img:"🇰🇷",siOrigin:true,tags:["modern-tech","long-warranty"],link:"https://www.avto.net/Ads/results.asp?znamka=Kia&model=Sportage&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2022&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=&prikazkategorije=&kategorija=&ONLvid=&ONLnak=&zaloga=&arhiv=&presort=&tipsort=&stran=",image:null,maintenance:{insurance:560,registration:118,service:280,total:958}},
   {id:"vw-tiguan-2020",make:"VW",model:"Tiguan",year:2020,price:27400,km:71000,length:4.48,trunk:615,fuel:"diesel",owners:2,type:"suv",img:"🇩🇪",siOrigin:false,tags:["popular","practical"],link:"https://www.avto.net/Ads/results.asp?znamka=Volkswagen&model=Tiguan&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2020&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1012000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=&prikazkategorije=&kategorija=&ONLvid=&ONLnak=&zaloga=&arhiv=&presort=&tipsort=&stran=",image:null,maintenance:{insurance:580,registration:154,service:410,total:1144}},
@@ -586,7 +586,7 @@ const FALLBACK_CARS = [
   {id:"nissan-qashqai-2021",make:"Nissan",model:"Qashqai",year:2021,price:22800,km:42000,length:4.42,trunk:504,fuel:"petrol",owners:1,type:"suv",img:"🇯🇵",siOrigin:false,tags:["family-crossover","balanced"],link:"https://www.avto.net/Ads/results.asp?znamka=Nissan&model=Qashqai&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2021&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=&prikazkategorije=&kategorija=&ONLvid=&ONLnak=&zaloga=&arhiv=&presort=&tipsort=&stran=",image:null,maintenance:{insurance:490,registration:118,service:310,total:918}},
   {id:"porsche-macan-2019",make:"Porsche",model:"Macan",year:2019,price:52500,km:75000,length:4.69,trunk:488,fuel:"petrol",owners:2,type:"suv",img:"🏎️💨",siOrigin:false,tags:["luxury-sport","prestige"],link:"https://www.avto.net/Ads/results.asp?znamka=Porsche&model=Macan&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2019&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=&prikazkategorije=&kategorija=&ONLvid=&ONLnak=&zaloga=&arhiv=&presort=&tipsort=&stran=",image:null,maintenance:{insurance:1550,registration:220,service:850,total:2620}},
   {id:"peugeot-2008-2020",make:"Peugeot",model:"2008",year:2020,price:21000,km:35000,length:4.30,trunk:434,fuel:"petrol",owners:1,type:"suv",img:"🇫🇷",siOrigin:true,tags:["stylish","city-suv"],link:"https://www.avto.net/Ads/results.asp?znamka=Peugeot&model=2008&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2020&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=&prikazkategorije=&kategorija=",image:null,maintenance:{insurance:480,registration:118,service:290,total:888}},
-  {id:"jeep-compass-2021",make:"Jeep",model:"Compass",year:2021,price:27500,km:30000,length:4.39,trunk:438,fuel:"petrol",owners:1,type:"suv",img:"🛻",siOrigin:false,tags:["offroad-capable","american-suv"],link:"https://www.avto.net/Ads/results.asp?znamka=Jeep&model=Compass&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2021&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=&prikazkategorije=&kategorija=",image:null,maintenance:{insurance:550,registration:130,service:300,total:980}},
+  {id:"jeep-compass-2021",make:"Jeep",model:"Compass",year:2021,price:27500,km:30000,length:4.39,trunk:438,fuel:"petrol",owners:1,type:"suv",img:"🚙",siOrigin:false,tags:["offroad-capable","american-suv"],link:"https://www.avto.net/Ads/results.asp?znamka=Jeep&model=Compass&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2021&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=&prikazkategorije=&kategorija=",image:null,maintenance:{insurance:550,registration:130,service:300,total:980}},
   {id:"opel-grandland-2020",make:"Opel",model:"Grandland",year:2020,price:26500,km:45000,length:4.48,trunk:514,fuel:"diesel",owners:2,type:"suv",img:"🇩🇪",siOrigin:true,tags:["comfortable","efficient-diesel"],link:"https://www.avto.net/Ads/results.asp?znamka=Opel&model=Grandland&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2020&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=&paketgarancije=&broker=",image:null,maintenance:{insurance:530,registration:130,service:320,total:950}},
   {id:"renault-meganeconquest-2021",make:"Renault",model:"Megane Conquest",year:2021,price:19500,km:25000,length:4.30,trunk:440,fuel:"diesel",owners:1,type:"suv",img:"🇫🇷",siOrigin:true,tags:["compact-suv","efficient"],link:"https://www.avto.net/Ads/results.asp?znamka=Renault&model=Megane%20Conquest&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2021&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=&PIAzero=&PIAOut=&PSLO=&akcija=",image:null,maintenance:{insurance:450,registration:118,service:280,total:848}},
   {id:"ford-kuga-2020",make:"Ford",model:"Kuga",year:2020,price:23000,km:40000,length:4.52,trunk:475,fuel:"diesel",owners:2,type:"suv",img:"🇺🇸",siOrigin:false,tags:["american-suv","balanced"],link:"https://www.avto.net/Ads/results.asp?znamka=Ford&model=Kuga&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2020&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=",image:null,maintenance:{insurance:500,registration:130,service:350,total:980}},
@@ -595,7 +595,7 @@ const FALLBACK_CARS = [
   {id:"mercedes-glc-2020",make:"Mercedes",model:"GLC",year:2020,price:35000,km:45000,length:4.65,trunk:550,fuel:"diesel",owners:2,type:"suv",img:"⭐",siOrigin:true,tags:["luxury","prestige"],link:"https://www.avto.net/Ads/results.asp?znamka=Mercedes&model=GLC&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2020&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=",image:null,maintenance:{insurance:900,registration:150,service:500,total:1550}},
   {id:"mercedes-glb-2021",make:"Mercedes",model:"GLB",year:2021,price:32000,km:20000,length:4.63,trunk:560,fuel:"petrol",owners:1,type:"suv",img:"⭐",siOrigin:true,tags:["luxury","family-friendly"],link:"https://www.avto.net/Ads/results.asp?znamka=Mercedes&model=GLB&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2021&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=",image:null,maintenance:{insurance:850,registration:150,service:450,total:1450}},
   {id:"renault-kadjar-2018",make:"Renault",model:"Kadjar",year:2018,price:18000,km:60000,length:4.45,trunk:472,fuel:"diesel",owners:2,type:"suv",img:"🇫🇷",siOrigin:true,tags:["value-for-money","comfortable"],link:"https://www.avto.net/Ads/results.asp?znamka=Renault&model=Kadjar&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2018&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=",image:null,maintenance:{insurance:450,registration:118,service:300,total:868}},
-  {id:"suzuki-jimny-2021",make:"Suzuki",model:"Jimny",year:2021,price:22000,km:15000,length:3.65,trunk:85,fuel:"petrol",owners:1,type:"suv",img:"🛻",siOrigin:true,tags:["compact-offroader","fun"],link:"https://www.avto.net/Ads/results.asp?znamka=Suzuki&model=Jimny&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2021&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=",image:null,maintenance:{insurance:400,registration:118,service:250,total:768}},
+  {id:"suzuki-jimny-2021",make:"Suzuki",model:"Jimny",year:2021,price:22000,km:15000,length:3.65,trunk:85,fuel:"petrol",owners:1,type:"suv",img:"🚙",siOrigin:true,tags:["compact-offroader","fun"],link:"https://www.avto.net/Ads/results.asp?znamka=Suzuki&model=Jimny&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2021&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=",image:null,maintenance:{insurance:400,registration:118,service:250,total:768}},
   {id:"opel-crosslandx-2019",make:"Opel",model:"Crossland X",year:2019,price:17000,km:55000,length:4.21,trunk:410,fuel:"diesel",owners:2,type:"suv",img:"🇩🇪",siOrigin:true,tags:["compact-suv","city-friendly"],link:"https://www.avto.net/Ads/results.asp?znamka=Opel&model=Crossland%20X&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2019&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=",image:null,maintenance:{insurance:450,registration:118,service:280,total:848}},
   {id:"renault-captur-2021",make:"Renault",model:"Captur",year:2021,price:20000,km:30000,length:4.23,trunk:422,fuel:"petrol",owners:1,type:"suv",img:"🇫🇷",siOrigin:true,tags:["stylish","city-suv"],link:"https://www.avto.net/Ads/results.asp?znamka=Renault&model=Captur&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2021&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=",image:null,maintenance:{insurance:480,registration:118,service:290,total:888}},
   {id:"kia-xceed-2020",make:"Kia",model:"XCeed",year:2020,price:21000,km:35000,length:4.39,trunk:426,fuel:"petrol",owners:1,type:"suv",img:"🇰🇷",siOrigin:true,tags:["stylish","city-suv"],link:"https://www.avto.net/Ads/results.asp?znamka=Kia&model=XCeed&modelID=&tip=katerikoli%20tip&znamka2=&model2=&tip2=katerikoli%20tip&znamka3=&model3=&tip3=katerikoli%20tip&cenaMin=0&cenaMax=999999&letnikMin=2020&letnikMax=2090&bencin=0&starost2=999&oblika=0&ccmMin=0&ccmMax=99999&mocMin=&mocMax=&kmMin=0&kmMax=9999999&kwMin=0&kwMax=999&motortakt=&motorvalji=&lokacija=0&sirina=&dolzina=&dolzinaMIN=&dolzinaMAX=&nosilnostMIN=&nosilnostMAX=&sedezevMIN=&sedezevMAX=&lezisc=&presek=&premer=&col=&vijakov=&EToznaka=&vozilo=&airbag=&barva=&barvaint=&doseg=&BkType=&BkOkvir=&BkOkvirType=&Bk4=&EQ1=1000000000&EQ2=1000000000&EQ3=1000000000&EQ4=100000000&EQ5=1000000000&EQ6=1000000000&EQ7=1000000120&EQ8=1010000000&EQ9=100000002&EQ10=1000000000&EQ11=1000000000&KAT=1010000000&PIA=",image:null,maintenance:{insurance:480,registration:118,service:290,total:888}},
@@ -607,7 +607,7 @@ const FALLBACK_CARS = [
 // QUIZ CONFIG
 // ═══════════════════════════════════════════════════════════════════
 const VIBES = [
-  {type:"suv",   label:"SUV / Jeep",    icon:"🛻", desc:"Rugged. Goes anywhere."},
+  {type:"suv",   label:"SUV / Jeep",    icon:"🚙", desc:"Rugged. Goes anywhere."},
   {type:"sedan", label:"Sedan / Hatch", icon:"🚘", desc:"Sleek. City to highway."},
   {type:"city",  label:"City Car",      icon:"🚗", desc:"Tiny. Park anywhere."},
   {type:"wagon", label:"Karavan",       icon:"🚐", desc:"Practical. Loads of space."},
@@ -1044,7 +1044,7 @@ function renderResults() {
     v.innerHTML = `
       <div style="text-align:center;padding:40px 20px">
         <div style="font-size:64px">😢</div>
-        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--muted);margin-top:16px">NI REZULTATOV</h3>
+        <h3 style="font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:32px;color:var(--muted);margin-top:16px">NI REZULTATOV</h3>
         <p style="font-size:12px;color:var(--dim);margin-top:10px;line-height:1.7">Poskusi z višjo ceno, starejšim letnikom<br/>ali izklopi "Slovensko poreklo" filter.</p>
         <button class="btn-restart" onclick="restart()" style="margin-top:24px">↩ ZAČNI ZNOVA</button>
       </div>`;
@@ -1077,8 +1077,8 @@ function renderCards() {
     stack.innerHTML = `
       <div style="text-align:center;padding:80px 20px">
         <div style="font-size:64px">🎉</div>
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--muted);margin-top:16px">VSE SI VIDEL!</div>
-        <div style="font-size:11px;color:var(--dim);margin-top:8px;font-family:'DM Mono',monospace">Preveri shranjene avte →</div>
+        <div style="font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:28px;color:var(--muted);margin-top:16px">VSE SI VIDEL!</div>
+        <div style="font-size:11px;color:var(--dim);margin-top:8px;font-family:'DM Mono','Noto Color Emoji',monospace">Preveri shranjene avte →</div>
       </div>`;
     return;
   }
@@ -1321,8 +1321,8 @@ function renderLib() {
         </div>`;
       }).join('')}
       <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between">
-        <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--accent)">Povprečje shranjenih</span>
-        <span style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--accent)">€${fmt(totalAvg)} / LETO</span>
+        <span style="font-family:'DM Mono','Noto Color Emoji',monospace;font-size:12px;color:var(--accent)">Povprečje shranjenih</span>
+        <span style="font-family:'Bebas Neue','Noto Color Emoji',sans-serif;font-size:22px;color:var(--accent)">€${fmt(totalAvg)} / LETO</span>
       </div>
     </div>
 
