@@ -8,14 +8,20 @@ One file does everything:
   • Falls back gracefully if blocked
 
 HOW TO RUN:
-    pip install requests beautifulsoup4 flask cloudscraper
-    python server.py
+    pip install -r requirements.txt
+    python Server.py
     → open http://localhost:5000
+
+Environment variables (all optional):
+    AUTOMATCH_HOST   bind address (default 127.0.0.1, use 0.0.0.0 for LAN)
+    AUTOMATCH_PORT   port (default 5000)
+    AUTOMATCH_DEBUG  set to 1 to save raw listing HTML for parser debugging
 
 The scraper starts AS SOON as you run the server, while you
 browse the quiz. By the time you hit "results", data is ready.
 """
 
+import html as html_lib
 import json, os, re, sys, time, threading, subprocess, random
 from datetime import datetime, timezone
 from urllib.parse import urlencode
@@ -61,7 +67,17 @@ CATEGORIES = [
 ]
 
 # Save first-page HTML to disk for debugging the real class names
-DEBUG_HTML = True   # flip to False once parser is confirmed working
+DEBUG_HTML = os.environ.get("AUTOMATCH_DEBUG", "") == "1"
+
+HOST = os.environ.get("AUTOMATCH_HOST", "127.0.0.1")
+PORT = int(os.environ.get("AUTOMATCH_PORT", "5000"))
+
+CURRENT_YEAR = datetime.now().year
+# Matches plausible model years from 2000 up to next year (new models are often MY+1)
+YEAR_RE = re.compile(r"\b(20\d\d)\b")
+
+USER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36")
 
 SI_KEYWORDS = ["slovensko poreklo", "1. lastnik", "uvožen iz slovenije"]
 
@@ -137,13 +153,13 @@ if HAS_CLOUDSCRAPER:
 
 _sess = requests.Session()
 _sess.headers.update({
-    "User-Agent":      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "User-Agent":      USER_AGENT,
     "Accept":          "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
     "Accept-Language": "sl-SI,sl;q=0.9,en-US;q=0.8,en;q=0.7",
     "Accept-Encoding": "gzip, deflate, br",
     "Connection":      "keep-alive",
     "Upgrade-Insecure-Requests": "1",
-    "Sec-Ch-Ua":       '"Chromium";v="124","Google Chrome";v="124"',
+    "Sec-Ch-Ua":       '"Chromium";v="143","Google Chrome";v="143"',
     "Sec-Ch-Ua-Mobile": "?0",
     "Sec-Ch-Ua-Platform": '"Windows"',
     "Sec-Fetch-Dest":  "document",
@@ -198,7 +214,7 @@ def fetch(url, referer="https://www.avto.net/"):
     try:
         result = subprocess.run(
             ["curl","-sL","--max-time","25","--compressed",
-             "-H", "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0",
+             "-H", f"User-Agent: {USER_AGENT}",
              "-H", "Accept: text/html,*/*;q=0.8",
              "-H", "Accept-Language: sl-SI,sl;q=0.9",
              "-H", f"Referer: {referer}",
@@ -236,11 +252,21 @@ def detect_fuel(text):
 
 
 def detect_transmission(text):
+    # NOTE: don't match plain "avto" — it appears in "avto.net" and many other
+    # words, which used to tag almost every listing as automatic.
     t = text.lower()
-    if "avtomat" in t or "automatik" in t or "avto" in t:
+    if re.search(r"avtomatsk|avtomatik|automatik|automatic|\bdsg\b|\bcvt\b", t):
         return "automatic"
-    if "ročni" in t or "manual" in t or "ročn" in t:
+    if re.search(r"ročn|rocn|manual", t):
         return "manual"
+    return None
+
+
+def detect_year(text):
+    for m in YEAR_RE.finditer(text):
+        y = int(m.group(1))
+        if 2000 <= y <= CURRENT_YEAR + 1:
+            return y
     return None
 
 
@@ -317,8 +343,7 @@ def parse_listing(el, car_type):
         return None
 
     # ── Year & km ──────────────────────────────────────────────
-    ym   = re.search(r"\b(20[01]\d|202[0-4])\b", text)
-    year = int(ym.group(1)) if ym else 2018
+    year = detect_year(text) or 2018
     km_m = re.search(r"(\d[\d\.]+)\s*km", text, re.I)
     km   = int(re.sub(r"\.", "", km_m.group(1))) if km_m else 0
     # ── Other fields ───────────────────────────────────────────
@@ -330,10 +355,19 @@ def parse_listing(el, car_type):
 
     link_el = el.find("a", href=re.compile(r"/Ads/details\.asp", re.I))
     href    = link_el["href"] if link_el else ""
-    link    = href if href.startswith("http") else "https://www.avto.net" + href
+    if href.startswith("http"):
+        link = href
+    elif href:
+        link = "https://www.avto.net" + ("" if href.startswith("/") else "/") + href
+    else:
+        link = "https://www.avto.net/"
 
     img_el = el.find("img", src=re.compile(r"(avto\.net|\.jpg|\.jpeg|\.png|\.webp)", re.I))
-    image  = img_el["src"] if img_el else None
+    image  = img_el.get("src") if img_el else None
+    if image and image.startswith("//"):
+        image = "https:" + image
+    if image and not image.startswith("http"):
+        image = None
 
     length, trunk = get_specs(model)
     maint = MAINTENANCE.get(fuel, MAINTENANCE["petrol"]).copy()
@@ -400,7 +434,7 @@ def parse_html(html, car_type, debug_label=""):
             # Walk up 3 levels to find the listing container
             parent = lnk.parent
             for _ in range(3):
-                if parent and id(parent) not in seen_parents:
+                if parent is not None and parent.parent is not None:
                     parent = parent.parent
             if parent and id(parent) not in seen_parents:
                 seen_parents.add(id(parent))
@@ -442,7 +476,7 @@ def build_url(oblika, page):
         "tip2":    "0",
         "cenaMin": "3000",
         "cenaMax": "99999",
-        "leto_od": "2015",
+        "leto_od": str(CURRENT_YEAR - 11),
         "leto_do": "",
         "bencin":  "0",
         "kmMin":   "0",
@@ -515,8 +549,10 @@ def run_scrape():
                 "total":     len(unique),
             }
             path = os.path.join(BASE_DIR, OUTPUT_FILE)
-            with open(path, "w", encoding="utf-8") as f:
+            tmp  = path + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
                 json.dump(out, f, ensure_ascii=False, indent=2)
+            os.replace(tmp, path)   # atomic: browser never reads a half-written file
             _log(f"Shranjenih {len(unique)} avtomobilov", "ok")
             _prog(100, f"{len(unique)} avtomobilov naloženih")
             with _lock:
@@ -551,7 +587,8 @@ def is_fresh():
 # ═══════════════════════════════════════════════════════════════════
 # FLASK
 # ═══════════════════════════════════════════════════════════════════
-app = Flask(__name__, static_folder=BASE_DIR)
+# static_folder=None: don't expose Server.py / debug files under /static/*
+app = Flask(__name__, static_folder=None)
 
 
 @app.route("/")
@@ -578,11 +615,10 @@ def api_debug():
     report = ["<h2>AutoMatch SI — Debug Report</h2>"]
     for fpath in sorted(files):
         fname = os.path.basename(fpath)
-        report.append(f"<h3>{fname}</h3>")
+        report.append(f"<h3>{html_lib.escape(fname)}</h3>")
         try:
             with open(fpath, encoding="utf-8") as f:
                 html = f.read()
-            from bs4 import BeautifulSoup
             soup = BeautifulSoup(html, "html.parser")
 
             # Count detail links
@@ -599,7 +635,7 @@ def api_debug():
                            if any(kw in c.lower() for kw in
                                   ["result","oglas","ad","list","item","car","vehicle","row","naziv","cena","price"])}
             if interesting:
-                rows = "".join(f"<tr><td>{c}</td><td>{n}</td></tr>"
+                rows = "".join(f"<tr><td>{html_lib.escape(c)}</td><td>{n}</td></tr>"
                                for c, n in sorted(interesting.items(), key=lambda x: -x[1]))
                 report.append(f"<table border=1 cellpadding=4><tr><th>Class</th><th>Count</th></tr>{rows}</table>")
             else:
@@ -613,11 +649,11 @@ def api_debug():
                     if container:
                         container = container.parent
                 if container:
-                    snippet = str(container)[:800].replace("<","&lt;").replace(">","&gt;")
+                    snippet = html_lib.escape(str(container)[:800])
                     report.append(f"<pre style='background:#eee;padding:8px;font-size:11px'>{snippet}...</pre>")
 
         except Exception as e:
-            report.append(f"<p>Error reading file: {e}</p>")
+            report.append(f"<p>Error reading file: {html_lib.escape(str(e))}</p>")
 
     return "\n".join(report)
 
@@ -646,6 +682,7 @@ def api_progress():
                 pct     = _state["progress"]
                 label   = _state["label"]
                 done    = _state["done"]
+                total   = _state["total"]
 
             while sent < len(logs):
                 entry = logs[sent]
@@ -655,7 +692,7 @@ def api_progress():
             yield f"data: {json.dumps({'type':'progress','pct':pct,'label':label})}\n\n"
 
             if done and sent >= len(logs):
-                yield f"data: {json.dumps({'type':'done','total':_state['total']})}\n\n"
+                yield f"data: {json.dumps({'type':'done','total':total})}\n\n"
                 break
 
             time.sleep(0.5)
@@ -665,8 +702,8 @@ def api_progress():
 
 
 @app.after_request
-def cors(r):
-    r.headers["Access-Control-Allow-Origin"] = "*"
+def headers(r):
+    r.headers["X-Content-Type-Options"] = "nosniff"
     return r
 
 
@@ -689,10 +726,10 @@ if __name__ == "__main__":
             _state["label"]    = "Podatki so svezi"
     else:
         print("  Starting background scrape now...")
-        print("  Open http://localhost:5000 while it runs\n")
+        print(f"  Open http://localhost:{PORT} while it runs\n")
         t = threading.Thread(target=run_scrape, daemon=True)
         t.start()
 
-    print("  http://localhost:5000")
+    print(f"  http://localhost:{PORT}")
     print()
-    app.run(host="0.0.0.0", port=5000, debug=False, threaded=True)
+    app.run(host=HOST, port=PORT, debug=False, threaded=True)

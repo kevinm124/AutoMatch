@@ -3,8 +3,12 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="AutoMatch SI — poišči rabljen avto, ki ti ustreza, z resničnimi podatki z avto.net."/>
+<meta name="theme-color" content="#03090f"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚗%3C/text%3E%3C/svg%3E"/>
 <title>AutoMatch SI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet"/>
 <style>
 :root {
@@ -104,6 +108,7 @@ nav{
 .vibe-sub{text-align:center;color:var(--muted);font-size:11px;letter-spacing:2px;margin:14px 0 28px;font-family:'DM Mono',monospace}
 .vibe-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
 .vibe-card{
+  font:inherit;color:inherit;width:100%;
   background:var(--bg2);border:1.5px solid var(--border);border-radius:20px;
   padding:22px 14px;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;gap:10px;
@@ -166,6 +171,17 @@ input[type=range]::-webkit-slider-thumb{
   -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
   background:var(--accent);border:3px solid var(--bg);cursor:pointer;
   box-shadow:0 0 8px rgba(0,194,255,.4);
+}
+input[type=range]::-moz-range-thumb{
+  width:14px;height:14px;border-radius:50%;
+  background:var(--accent);border:3px solid var(--bg);cursor:pointer;
+  box-shadow:0 0 8px rgba(0,194,255,.4);
+}
+.vibe-card:focus-visible,.btn-y:focus-visible,.btn-n:focus-visible,.btn-go:focus-visible,.tr-btn:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important}
 }
 .s-mm{display:flex;justify-content:space-between;margin-top:6px;font-size:9px;color:var(--dim);font-family:'DM Mono',monospace}
 .toggle-row{
@@ -606,7 +622,27 @@ const QUESTIONS = [
 // STATE
 // ═══════════════════════════════════════════════════════════════════
 let DB = [];          // loaded car data
-let liked = JSON.parse(localStorage.getItem('am-liked') || '[]');
+const CURRENT_YEAR = new Date().getFullYear();
+
+function loadLiked(){
+  try {
+    const v = JSON.parse(localStorage.getItem('am-liked') || '[]');
+    return Array.isArray(v) ? v : [];
+  } catch { return []; }
+}
+let liked = loadLiked();
+
+// ── safety helpers: scraped data is untrusted, never inject it raw ──
+function esc(v){
+  return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function safeUrl(u, fallback='https://www.avto.net/'){
+  try {
+    const url = new URL(u, location.href);
+    return (url.protocol === 'https:' || url.protocol === 'http:') ? url.href : fallback;
+  } catch { return fallback; }
+}
+function fmt(n){ return (Number(n) || 0).toLocaleString('sl-SI'); }
 
 let S = {
   step:0, qIdx:0,
@@ -770,13 +806,14 @@ function buildShareURL() {
 function loadFromURL() {
   const p = new URLSearchParams(location.search);
   if (!p.get('t')) return;
-  S.type             = p.get('t') || null;
+  if (!VIBES.some(v => v.type === p.get('t'))) return;
+  S.type             = p.get('t');
   S.fuelMatters      = p.get('fm') === '1';
   S.parkingNightmare = p.get('pn') === '1';
   S.bigFamily        = p.get('bf') === '1';
   S.maxPrice         = parseInt(p.get('mp')) || 30000;
   S.minYear          = parseInt(p.get('my')) || 2018;
-  S.transmission     = p.get('tr') || 'any';
+  S.transmission     = ['any','automatic','manual'].includes(p.get('tr')) ? p.get('tr') : 'any';
   S.siOnly           = p.get('si') === '1';
   // jump to results
   computeResults();
@@ -899,13 +936,13 @@ function renderVibe() {
       <p class="vibe-sub">KLIKNI SVOJO IZBIRO</p>
       <div class="vibe-grid">
         ${VIBES.map(v => `
-          <div class="vibe-card" onclick="selectVibe('${v.type}')">
+          <button type="button" class="vibe-card" onclick="selectVibe('${v.type}')">
             <div class="vibe-icon">${v.icon}</div>
             <div>
               <div class="vibe-name">${v.label}</div>
               <div class="vibe-desc">${v.desc}</div>
             </div>
-          </div>`).join('')}
+          </button>`).join('')}
       </div>
     </div>`;
 }
@@ -949,10 +986,10 @@ function renderBudget() {
       <div class="s-card">
         <div class="s-row">
           <span class="s-lbl">MAX CENA</span>
-          <span class="s-val" id="pv">€${S.maxPrice.toLocaleString()}</span>
+          <span class="s-val" id="pv">€${fmt(S.maxPrice)}</span>
         </div>
         <input type="range" min="3000" max="80000" step="500" value="${S.maxPrice}"
-          oninput="S.maxPrice=+this.value;document.getElementById('pv').textContent='€'+S.maxPrice.toLocaleString()"/>
+          oninput="S.maxPrice=+this.value;document.getElementById('pv').textContent='€'+fmt(S.maxPrice)"/>
         <div class="s-mm"><span>€3,000</span><span>€80,000</span></div>
       </div>
 
@@ -961,9 +998,9 @@ function renderBudget() {
           <span class="s-lbl">MIN LETNIK</span>
           <span class="s-val" id="yv">${S.minYear}</span>
         </div>
-        <input type="range" min="2010" max="2024" step="1" value="${S.minYear}"
+        <input type="range" min="2010" max="${CURRENT_YEAR}" step="1" value="${Math.min(S.minYear, CURRENT_YEAR)}"
           oninput="S.minYear=+this.value;document.getElementById('yv').textContent=S.minYear"/>
-        <div class="s-mm"><span>2010</span><span>2024</span></div>
+        <div class="s-mm"><span>2010</span><span>${CURRENT_YEAR}</span></div>
       </div>
 
       <div class="s-card" style="padding:18px 22px">
@@ -1019,9 +1056,9 @@ function renderResults() {
       <h2 class="results-h">TVOJI<br/><em>UJEMI</em></h2>
       <p class="results-sub">POVLECI ← PRESKOČI &nbsp;·&nbsp; → VŠEČ MI JE</p>
       <div class="card-stack" id="cardStack"></div>
-      <p class="hint">Povleci kartico ali pritisni gumb 💚</p>
+      <p class="hint">Povleci kartico, pritisni 💚 ali uporabi tipki ← →</p>
       <div class="share-bar">
-        <span class="share-url" id="shareUrl">${shareURL}</span>
+        <span class="share-url" id="shareUrl">${esc(shareURL)}</span>
         <button class="btn-copy" id="copyBtn" onclick="copyShare()">KOPIRAJ</button>
       </div>
       <button class="btn-restart" onclick="restart()">↩ ZAČNI ZNOVA</button>
@@ -1065,28 +1102,29 @@ function buildCard(car, rank, isTop, offsetY, scale) {
   const isLiked = liked.some(l => l.id === car.id);
   const maint   = car.maintenance || {insurance:420,registration:110,service:280,total:810};
 
+  const id = esc(car.id);
   el.innerHTML = `
-    <div class="badge-like" id="bl-${car.id}">LIKE 💚</div>
-    <div class="badge-nope" id="bn-${car.id}">SKIP ❌</div>
+    <div class="badge-like" id="bl-${id}">LIKE 💚</div>
+    <div class="badge-nope" id="bn-${id}">SKIP ❌</div>
 
     <div class="cc-img">
-      ${car.image ? `<img src="${car.image}" alt="${car.make} ${car.model}" loading="lazy"/>` : ''}
-      <div class="cc-img-fallback">${car.img||'🚗'}</div>
+      ${car.image ? `<img src="${esc(safeUrl(car.image, ''))}" alt="${esc(car.make)} ${esc(car.model)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"/>` : ''}
+      <div class="cc-img-fallback">${esc(car.img||'🚗')}</div>
       ${car.siOrigin ? '<div class="si-badge">🇸🇮 Slovensko poreklo</div>' : ''}
     </div>
 
     <div class="cc-body">
       <div class="cc-rank">#${rank+1} MATCH</div>
-      <div class="cc-make">${car.make}</div>
-      <div class="cc-model">${car.model}</div>
-      <div class="cc-price">€${car.price.toLocaleString()} <small>/ ${car.year} · ${(car.km||0).toLocaleString()} km</small></div>
+      <div class="cc-make">${esc(car.make)}</div>
+      <div class="cc-model">${esc(car.model)}</div>
+      <div class="cc-price">€${fmt(car.price)} <small>/ ${esc(car.year)} · ${fmt(car.km)} km</small></div>
     </div>
 
     <div class="cc-specs">
-      <div class="spec"><div class="spec-lbl">⛽ Gorivo</div><div class="spec-val">${car.fuel.toUpperCase()}</div></div>
-      <div class="spec"><div class="spec-lbl">📏 Dolžina</div><div class="spec-val">${car.length}m</div></div>
-      <div class="spec"><div class="spec-lbl">🧳 Prtljažnik</div><div class="spec-val">${car.trunk}L</div></div>
-      <div class="spec"><div class="spec-lbl">👤 Lastniki</div><div class="spec-val">${car.owners} ${car.owners===1?'lastnik':'lastniki'}</div></div>
+      <div class="spec"><div class="spec-lbl">⛽ Gorivo</div><div class="spec-val">${esc(car.fuel).toUpperCase()}</div></div>
+      <div class="spec"><div class="spec-lbl">📏 Dolžina</div><div class="spec-val">${esc(car.length)}m</div></div>
+      <div class="spec"><div class="spec-lbl">🧳 Prtljažnik</div><div class="spec-val">${esc(car.trunk)}L</div></div>
+      <div class="spec"><div class="spec-lbl">👤 Lastniki</div><div class="spec-val">${esc(car.owners)} ${car.owners===1?'lastnik':'lastniki'}</div></div>
     </div>
 
     <div class="cc-maint">
@@ -1100,12 +1138,12 @@ function buildCard(car, rank, isTop, offsetY, scale) {
     </div>
 
     <div class="cc-tags">
-      ${car.tags.map(t => `<span class="tag ${t.includes('🇸🇮')||t.includes('lastnik')?'green':''}">${t}</span>`).join('')}
+      ${(car.tags||[]).map(t => `<span class="tag ${/🇸🇮|SI |lastnik/.test(t)?'green':''}">${esc(t)}</span>`).join('')}
     </div>
 
     <div class="cc-actions">
-      <a class="cc-link" href="${car.link}" target="_blank" rel="noreferrer">POGLEJ NA AVTO.NET →</a>
-      <button class="cc-like-btn" id="lbtn-${car.id}" onclick="toggleLike(event,'${car.id}')" title="Shrani">
+      <a class="cc-link" href="${esc(safeUrl(car.link))}" target="_blank" rel="noopener noreferrer">POGLEJ NA AVTO.NET →</a>
+      <button class="cc-like-btn" id="lbtn-${id}" data-id="${id}" onclick="toggleLike(event,this.dataset.id)" title="Shrani" aria-label="Shrani avto">
         ${isLiked ? '💚' : '🤍'}
       </button>
     </div>`;
@@ -1114,8 +1152,32 @@ function buildCard(car, rank, isTop, offsetY, scale) {
 }
 
 // ─── DRAG ────────────────────────────────────────────────────────────────────
+let _dragAbort = null;   // removes the previous top card's window listeners
+
+function swipeTop(dir) {
+  const car = S.results[S.cardIndex];
+  const card = document.querySelector('#cardStack .car-card:last-child');
+  if (!car || !card || card.dataset.gone) return;
+  card.dataset.gone = '1';   // ignore repeat key presses mid-animation
+  if (dir > 0) likeCard(car);
+  card.style.transition = 'transform .35s cubic-bezier(.2,.9,.3,1), opacity .35s';
+  card.style.transform = `translateX(${dir*520}px) rotate(${dir*28}deg)`;
+  card.style.opacity = '0';
+  setTimeout(() => { S.cardIndex++; renderCards(); }, 360);
+}
+
+document.addEventListener('keydown', e => {
+  if (S.step !== 3 || !document.getElementById('quizPage').classList.contains('active')) return;
+  if (e.target.closest && e.target.closest('input,textarea')) return;
+  if (e.key === 'ArrowRight') swipeTop(1);
+  if (e.key === 'ArrowLeft')  swipeTop(-1);
+});
+
 function initDrag(card, car) {
-  let sx=0, sy=0, dragging=false, cx=0;
+  if (_dragAbort) _dragAbort.abort();
+  _dragAbort = new AbortController();
+  const signal = _dragAbort.signal;
+  let sx=0, dragging=false, cx=0;
   const bl = () => document.getElementById('bl-'+car.id);
   const bn = () => document.getElementById('bn-'+car.id);
 
@@ -1136,10 +1198,7 @@ function initDrag(card, car) {
     if (!dragging) return; dragging=false;
     card.style.transition = 'transform .35s cubic-bezier(.2,.9,.3,1), opacity .35s';
     if (Math.abs(cx) > 100) {
-      if (cx > 0) likeCard(car);
-      card.style.transform = `translateX(${cx>0?520:-520}px) rotate(${cx>0?28:-28}deg)`;
-      card.style.opacity = '0';
-      setTimeout(() => { S.cardIndex++; renderCards(); }, 360);
+      swipeTop(cx > 0 ? 1 : -1);
     } else {
       card.style.transform = 'translateX(0) rotate(0deg)';
       card.style.opacity = '1';
@@ -1149,10 +1208,10 @@ function initDrag(card, car) {
     cx = 0;
   }
 
-  card.addEventListener('mousedown', start);
-  window.addEventListener('mousemove', move);
-  window.addEventListener('mouseup', end);
-  card.addEventListener('touchstart', start, {passive:true});
+  card.addEventListener('mousedown', e => { if (!e.target.closest('a,button')) start(e); });
+  window.addEventListener('mousemove', move, {signal});
+  window.addEventListener('mouseup', end, {signal});
+  card.addEventListener('touchstart', e => { if (!e.target.closest('a,button')) start(e); }, {passive:true});
   card.addEventListener('touchmove', move, {passive:false});
   card.addEventListener('touchend', end);
 }
@@ -1170,12 +1229,13 @@ function toggleLike(e, carId) {
   const car = S.results.find(c => c.id === carId) || DB.find(c => c.id === carId);
   if (!car) return;
   const idx = liked.findIndex(l => l.id === carId);
+  const btn = e.currentTarget || e.target;
   if (idx === -1) {
     liked.push(car);
-    document.getElementById('lbtn-'+carId).textContent = '💚';
+    btn.textContent = '💚';
   } else {
     liked.splice(idx, 1);
-    document.getElementById('lbtn-'+carId).textContent = '🤍';
+    btn.textContent = '🤍';
   }
   saveLiked();
 }
@@ -1226,25 +1286,25 @@ function renderLib() {
       ${liked.map((car,i) => {
         const m = car.maintenance || {insurance:420,registration:110,service:280,total:810};
         return `
-        <div class="lib-card" id="lc-${car.id}">
+        <div class="lib-card">
           <div class="lib-img">
-            ${car.image ? `<img src="${car.image}" alt="${car.make}" loading="lazy"/>` : ''}
-            <div class="lib-img-fb">${car.img||'🚗'}</div>
+            ${car.image ? `<img src="${esc(safeUrl(car.image, ''))}" alt="${esc(car.make)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"/>` : ''}
+            <div class="lib-img-fb">${esc(car.img||'🚗')}</div>
           </div>
           <div class="lib-info">
-            <div class="lib-make">${car.make}</div>
-            <div class="lib-model">${car.model}</div>
-            <div class="lib-price">€${car.price.toLocaleString()}</div>
-            <div class="lib-meta">${car.year} · ${(car.km||0).toLocaleString()} km · ${car.fuel.toUpperCase()}</div>
+            <div class="lib-make">${esc(car.make)}</div>
+            <div class="lib-model">${esc(car.model)}</div>
+            <div class="lib-price">€${fmt(car.price)}</div>
+            <div class="lib-meta">${esc(car.year)} · ${fmt(car.km)} km · ${esc(car.fuel).toUpperCase()}</div>
             <div class="lib-tags">
               ${car.siOrigin ? '<span class="lib-si">🇸🇮 SI poreklo</span>' : ''}
               ${car.owners===1 ? '<span class="tag green" style="font-size:9px">1. lastnik</span>' : ''}
-              <span class="tag" style="font-size:9px">€${m.total}/leto</span>
+              <span class="tag" style="font-size:9px">€${fmt(m.total)}/leto</span>
             </div>
           </div>
           <div class="lib-actions">
-            <a class="lib-link" href="${car.link}" target="_blank" rel="noreferrer">AVTO.NET</a>
-            <button class="lib-remove" onclick="removeLiked('${car.id}')">✕</button>
+            <a class="lib-link" href="${esc(safeUrl(car.link))}" target="_blank" rel="noopener noreferrer">AVTO.NET</a>
+            <button class="lib-remove" data-id="${esc(car.id)}" onclick="removeLiked(this.dataset.id)" aria-label="Odstrani">✕</button>
           </div>
         </div>`;
       }).join('')}
@@ -1256,13 +1316,13 @@ function renderLib() {
         const m = car.maintenance || {insurance:420,registration:110,service:280,total:810};
         return `
         <div class="maint-total-row">
-          <span class="maint-total-label">${car.make} ${car.model} (${car.year})</span>
-          <span class="maint-total-val">€${m.total} / leto</span>
+          <span class="maint-total-label">${esc(car.make)} ${esc(car.model)} (${esc(car.year)})</span>
+          <span class="maint-total-val">€${fmt(m.total)} / leto</span>
         </div>`;
       }).join('')}
       <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between">
         <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--accent)">Povprečje shranjenih</span>
-        <span style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--accent)">€${totalAvg} / LETO</span>
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--accent)">€${fmt(totalAvg)} / LETO</span>
       </div>
     </div>
 
@@ -1274,10 +1334,7 @@ function renderLib() {
 function removeLiked(id) {
   liked = liked.filter(l => l.id !== id);
   saveLiked();
-  document.getElementById('lc-'+id)?.remove();
-  if (!liked.length) renderLib();
-  // re-render maint summary
-  else renderLib();
+  renderLib();
 }
 
 function clearLiked() {
